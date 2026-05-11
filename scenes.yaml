@@ -1,0 +1,92 @@
+# ============================================================
+#  scenes.yaml
+# ============================================================
+
+- id: scene_morning
+  name: Morning
+  icon: mdi:weather-sunset-up
+  entities:
+    input_boolean.living_room_light:
+      state: "on"
+    input_boolean.kitchen_light:
+      state: "on"
+    input_boolean.bedroom_light:
+      state: "off"
+    input_boolean.outdoor_front_light:
+      state: "off"
+    input_number.living_room_brightness:
+      state: 100
+    input_select.scene_select:
+      state: Morning
+
+- id: scene_day
+  name: Day
+  icon: mdi:weather-sunny
+  entities:
+    input_boolean.living_room_light:
+      state: "off"
+    input_boolean.kitchen_light:
+      state: "off"
+    input_boolean.bedroom_light:
+      state: "off"
+    input_boolean.outdoor_front_light:
+      state: "off"
+    input_boolean.outdoor_back_light:
+      state: "off"
+    input_select.scene_select:
+      state: Day
+
+- id: scene_evening
+  name: Evening
+  icon: mdi:weather-sunset-down
+  entities:
+    input_boolean.living_room_light:
+      state: "on"
+    input_boolean.kitchen_light:
+      state: "on"
+    input_boolean.outdoor_front_light:
+      state: "on"
+    input_boolean.outdoor_back_light:
+      state: "on"
+    input_number.living_room_brightness:
+      state: 65
+    input_select.scene_select:
+      state: Evening
+
+- id: scene_night
+  name: Night
+  icon: mdi:weather-night
+  entities:
+    input_boolean.living_room_light:
+      state: "off"
+    input_boolean.kitchen_light:
+      state: "off"
+    input_boolean.bathroom_light:
+      state: "off"
+    input_boolean.bedroom_light:
+      state: "off"
+    input_boolean.outdoor_back_light:
+      state: "off"
+    input_boolean.outdoor_front_light:
+      state: "on"
+    input_select.scene_select:
+      state: Night
+
+- id: scene_movie
+  name: Movie
+  icon: mdi:movie-open
+  entities:
+    input_boolean.living_room_light:
+      state: "on"
+    input_boolean.kitchen_light:
+      state: "off"
+    input_boolean.bedroom_light:
+      state: "off"
+    input_boolean.tv_power:
+      state: "on"
+    input_number.living_room_brightness:
+      state: 20
+    input_number.media_volume:
+      state: 45
+    input_select.scene_select:
+      state: Movie

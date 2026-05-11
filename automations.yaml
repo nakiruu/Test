@@ -1,0 +1,154 @@
+# ============================================================
+#  automations.yaml
+# ============================================================
+
+# ── Mode: Away → turn off all lights ─────────────────────────
+- id: mode_away_lights_off
+  alias: "Away Mode — Lights Off"
+  description: "Turn off all lights when home mode switches to Away"
+  trigger:
+    - platform: state
+      entity_id: input_select.home_mode
+      to: Away
+  action:
+    - service: input_boolean.turn_off
+      target:
+        entity_id:
+          - input_boolean.living_room_light
+          - input_boolean.bedroom_light
+          - input_boolean.kitchen_light
+          - input_boolean.bathroom_light
+          - input_boolean.outdoor_back_light
+    - service: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.outdoor_front_light
+  mode: single
+
+# ── Mode: Sleep → DND on, dim bedroom, all other lights off ──
+- id: mode_sleep_setup
+  alias: "Sleep Mode — Configure Lights & DND"
+  trigger:
+    - platform: state
+      entity_id: input_select.home_mode
+      to: Sleep
+  action:
+    - service: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.do_not_disturb
+    - service: input_boolean.turn_off
+      target:
+        entity_id:
+          - input_boolean.living_room_light
+          - input_boolean.kitchen_light
+          - input_boolean.bathroom_light
+          - input_boolean.outdoor_back_light
+          - input_boolean.tv_power
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.bedroom_brightness
+      data:
+        value: 20
+  mode: single
+
+# ── Mode: Home → clear DND ───────────────────────────────────
+- id: mode_home_clear_dnd
+  alias: "Home Mode — Clear Do Not Disturb"
+  trigger:
+    - platform: state
+      entity_id: input_select.home_mode
+      to: Home
+  action:
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.do_not_disturb
+  mode: single
+
+# ── Morning scene at 7 AM (weekdays) ─────────────────────────
+- id: auto_morning_scene
+  alias: "Auto — Morning Scene at 7 AM"
+  trigger:
+    - platform: time
+      at: "07:00:00"
+  condition:
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+    - condition: state
+      entity_id: input_select.home_mode
+      state: Home
+  action:
+    - service: input_select.select_option
+      target:
+        entity_id: input_select.scene_select
+      data:
+        option: Morning
+    - service: input_boolean.turn_on
+      target:
+        entity_id:
+          - input_boolean.living_room_light
+          - input_boolean.kitchen_light
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.living_room_brightness
+      data:
+        value: 100
+  mode: single
+
+# ── Evening scene at sunset (placeholder: 7 PM) ──────────────
+- id: auto_evening_scene
+  alias: "Auto — Evening Scene"
+  trigger:
+    - platform: time
+      at: "19:00:00"
+  condition:
+    - condition: state
+      entity_id: input_select.home_mode
+      state: Home
+  action:
+    - service: input_select.select_option
+      target:
+        entity_id: input_select.scene_select
+      data:
+        option: Evening
+    - service: input_boolean.turn_on
+      target:
+        entity_id:
+          - input_boolean.living_room_light
+          - input_boolean.outdoor_front_light
+          - input_boolean.outdoor_back_light
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.living_room_brightness
+      data:
+        value: 60
+  mode: single
+
+# ── TV on → switch to Movie scene ────────────────────────────
+- id: tv_movie_scene
+  alias: "TV On — Switch to Movie Scene"
+  trigger:
+    - platform: state
+      entity_id: input_boolean.tv_power
+      to: "on"
+  condition:
+    - condition: time
+      after: "18:00:00"
+    - condition: state
+      entity_id: input_select.home_mode
+      state: Home
+  action:
+    - service: input_select.select_option
+      target:
+        entity_id: input_select.scene_select
+      data:
+        option: Movie
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.living_room_brightness
+      data:
+        value: 25
+  mode: single

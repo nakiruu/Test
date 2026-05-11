@@ -1,0 +1,552 @@
+# ============================================================
+#  shadcn-tablet — Home Assistant Theme
+#
+#  shadcn/ui zinc palette aesthetics merged with the
+#  full responsiveness & card-mod architecture of tablet.yaml
+#
+#  Requirements:
+#    - card-mod (HACS)
+#    - browser_mod (HACS, for popup variables)
+#    - A background image at /local/background.png
+#      (or swap the card-mod-root URL below)
+#
+#  Installation:
+#    1. Place in config/themes/
+#    2. configuration.yaml:
+#         frontend:
+#           themes: !include_dir_merge_named themes/
+#    3. Developer Tools > Actions > frontend.reload_themes
+#    4. Profile page → select "shadcn-tablet"
+# ============================================================
+
+shadcn-tablet:
+
+  # ── Dark-only mode (mirrors tablet.yaml pattern) ──────────
+  modes:
+    dark:
+      .: .
+
+  # ──────────────────────────────────────────────────────────
+  #  CORE COLORS  (shadcn zinc dark palette)
+  # ──────────────────────────────────────────────────────────
+  primary-color: "#fafafa"
+  accent-color: "#a1a1aa"
+
+  primary-text-color: "#fafafa"
+  secondary-text-color: "#a1a1aa"
+  text-primary-color: "#09090b"
+  disabled-text-color: "#52525b"
+  text-light-color: "#71717a"
+
+  primary-background-color: "#09090b"
+  secondary-background-color: "#111113"
+  card-background-color: "#18181b"
+
+  divider-color: "#27272a"
+
+  # ── Header / Sidebar ──────────────────────────────────────
+  app-header-background-color: "rgba(9,9,11,0.85)"
+  app-header-text-color: "#fafafa"
+  app-header-edit-background-color: "#fafafa"
+  app-header-edit-text-color: "#09090b"
+
+  sidebar-background-color: "#09090b"
+  sidebar-selected-background-color: "#18181b"
+  sidebar-text-color: "#fafafa"
+  sidebar-selected-text-color: "#fafafa"
+  sidebar-selected-icon-color: "#fafafa"
+  sidebar-icon-color: "#52525b"
+
+  # ── Cards ─────────────────────────────────────────────────
+  ha-card-background: none
+  ha-card-box-shadow: none
+  ha-card-border-color: "rgba(39,39,42,0.6)"
+  ha-card-border-width: "0px"
+  ha-card-border-radius: "0.65vw"
+
+  # ── Layout spacing (matches tablet.yaml) ──────────────────
+  grid-card-gap: "5%"
+  masonry-view-card-margin: "0px"
+  vertical-stack-card-margin: "0"
+
+  # ── Input / Form ──────────────────────────────────────────
+  input-background-color: "#18181b"
+  input-idle-line-color: "#3f3f46"
+  input-hover-line-color: "#52525b"
+  input-active-line-color: "#fafafa"
+  input-outlined-idle-border-color: "#3f3f46"
+  input-outlined-hover-border-color: "#71717a"
+  input-outlined-active-border-color: "#fafafa"
+  input-fill-color: "#27272a"
+  input-ink-color: "#fafafa"
+  input-label-ink-color: "#a1a1aa"
+  input-dropdown-icon-color: "#a1a1aa"
+  input-disabled-ink-color: "#52525b"
+  input-disabled-fill-color: "#18181b"
+  input-disabled-outlined-border-color: "#27272a"
+  input-disabled-line-color: "#27272a"
+  input-text-color: "#fafafa"
+
+  mdc-button-outline-color: "#3f3f46"
+
+  # ── Sliders ───────────────────────────────────────────────
+  paper-slider-knob-color: "#a1a1aa"
+  paper-slider-knob-start-color: "#a1a1aa"
+  paper-slider-pin-color: "#71717a"
+  paper-slider-active-color: "#71717a"
+  paper-slider-secondary-color: "#52525b"
+  paper-slider-container-color: "#27272a"
+
+  # ── Switches ──────────────────────────────────────────────
+  switch-checked-color: "#71717a"
+  switch-checked-button-color: "#09090b"
+  switch-checked-track-color: "#fafafa"
+  switch-unchecked-button-color: "#3f3f46"
+  switch-unchecked-track-color: "#18181b"
+
+  # ── Checkboxes / Radio ────────────────────────────────────
+  mdc-checkbox-unchecked-color: "#52525b"
+  mdc-radio-unchecked-color: "#52525b"
+
+  # ── Ripple ────────────────────────────────────────────────
+  mdc-ripple-color: "#fafafa"
+  mdc-ripple-hover-opacity: "0.06"
+  mdc-ripple-press-opacity: "0.10"
+
+  # ── Chips ─────────────────────────────────────────────────
+  chip-background-color: "#27272a"
+  chip-text-color: "#fafafa"
+
+  # ── Scrollbar ─────────────────────────────────────────────
+  scrollbar-thumb-color: "#3f3f46"
+
+  # ── Toast ─────────────────────────────────────────────────
+  paper-toast-color: var(--primary-text-color)
+  paper-toast-background-color: "rgba(27,27,27,0.95)"
+
+  # ── Tables ────────────────────────────────────────────────
+  data-table-background-color: "#18181b"
+  data-table-divider-color: "#27272a"
+
+  # ── Dialogs ───────────────────────────────────────────────
+  mdc-dialog-scrim-color: "rgba(0,0,0,0.7)"
+  paper-dialog-background-color: "#18181b"
+
+  # ── Energy ────────────────────────────────────────────────
+  energy-grid-consumption-color: "#fafafa"
+  energy-grid-return-color: "#a1a1aa"
+  energy-battery-out-color: "#e4e4e7"
+  energy-battery-in-color: "#d4d4d8"
+  energy-solar-color: "#71717a"
+  energy-home-color: "#f4f4f5"
+
+  # ── State Colors (restored to zinc blue accent, à la tablet) ──
+  state-active-color: "#3182b7"
+  state-inactive-color: "#52525b"
+  state-unavailable-color: "#3f3f46"
+  state-on-color: "#3182b7"
+  state-off-color: "#52525b"
+
+  state-icon-color: "#71717a"
+  state-icon-active-color: "#3182b7"
+
+  rgb-state-default-color: "49, 130, 183"
+
+  state-alarm_control_panel-armed_away-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-armed_custom_bypass-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-armed_home-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-armed_night-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-armed_vacation-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-arming-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-disarming-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-pending-color: var(--rgb-state-default-color)
+  state-alarm_control_panel-triggered-color: var(--rgb-state-default-color)
+  state-alert-off-color: var(--rgb-state-default-color)
+  state-alert-on-color: var(--state-active-color)
+  state-binary_sensor-active-color: var(--state-active-color)
+  state-binary_sensor-battery-on-color: var(--state-active-color)
+  state-binary_sensor-carbon_monoxide-on-color: var(--state-active-color)
+  state-binary_sensor-gas-on-color: var(--state-active-color)
+  state-binary_sensor-heat-on-color: var(--state-active-color)
+  state-binary_sensor-lock-on-color: var(--state-active-color)
+  state-binary_sensor-moisture-on-color: var(--state-active-color)
+  state-binary_sensor-problem-on-color: var(--state-active-color)
+  state-binary_sensor-safety-on-color: var(--state-active-color)
+  state-binary_sensor-smoke-on-color: var(--state-active-color)
+  state-binary_sensor-sound-on-color: var(--state-active-color)
+  state-binary_sensor-tamper-on-color: var(--state-active-color)
+  state-climate-auto-color: var(--rgb-state-default-color)
+  state-climate-cool-color: var(--rgb-state-default-color)
+  state-climate-dry-color: var(--rgb-state-default-color)
+  state-climate-fan_only-color: var(--rgb-state-default-color)
+  state-climate-heat-color: var(--rgb-state-default-color)
+  state-climate-heat-cool-color: var(--rgb-state-default-color)
+  state-cover-active-color: var(--state-active-color)
+  state-device_tracker-active-color: var(--state-active-color)
+  state-device_tracker-home-color: var(--state-active-color)
+  state-fan-active-color: var(--state-active-color)
+  state-humidifier-active-color: var(--state-active-color)
+  state-light-active-color: var(--state-active-color)
+  state-lock-jammed-color: var(--rgb-state-default-color)
+  state-lock-locked-color: var(--rgb-state-default-color)
+  state-lock-pending-color: var(--rgb-state-default-color)
+  state-lock-unlocked-color: var(--rgb-state-default-color)
+  state-media_player-active-color: var(--state-active-color)
+  state-person-active-color: var(--state-active-color)
+  state-person-home-color: var(--state-active-color)
+  state-plant-active-color: var(--state-active-color)
+  state-siren-active-color: var(--state-active-color)
+  state-sun-above_horizon-color: var(--rgb-state-default-color)
+  state-sun-below_horizon-color: var(--rgb-state-default-color)
+  state-switch-active-color: var(--state-active-color)
+  state-update-active-color: var(--state-active-color)
+  state-vacuum-active-color: var(--state-active-color)
+  state-sensor-battery-high-color: var(--rgb-state-default-color)
+  state-sensor-battery-low-color: var(--rgb-state-default-color)
+  state-sensor-battery-medium-color: var(--rgb-state-default-color)
+
+  # ── RGB component values ───────────────────────────────────
+  rgb-primary-color: "250, 250, 250"
+  rgb-accent-color: "161, 161, 170"
+  rgb-primary-text-color: "250, 250, 250"
+  rgb-secondary-text-color: "161, 161, 170"
+  rgb-card-background-color: "24, 24, 27"
+  rgb-primary-background-color: "9, 9, 11"
+
+  # ──────────────────────────────────────────────────────────
+  #  TYPOGRAPHY  (SF Pro → system-ui fallback, like tablet.yaml)
+  # ──────────────────────────────────────────────────────────
+  primary-font-family: "SF Pro Text, system-ui, sans-serif"
+  paper-font-common-base_-_font-family: var(--primary-font-family)
+  paper-font-common-code_-_font-family: var(--primary-font-family)
+  paper-font-body1_-_font-family: var(--primary-font-family)
+  paper-font-subhead_-_font-family: var(--primary-font-family)
+  paper-font-headline_-_font-family: var(--primary-font-family)
+  paper-font-caption_-_font-family: var(--primary-font-family)
+  paper-font-title_-_font-family: var(--primary-font-family)
+  ha-card-header-font-family: var(--primary-font-family)
+  mdc-typography-body1-font-family: var(--primary-font-family)
+  mdc-typography-font-family: var(--primary-font-family)
+
+  # ──────────────────────────────────────────────────────────
+  #  CUSTOM LAYOUT VARIABLES  (vw-responsive, from tablet.yaml)
+  # ──────────────────────────────────────────────────────────
+  ha-card-background-color: "rgba(24,24,27,0.88)"
+  ha-card-header-background-color: "rgba(39,39,42,0.75)"
+  custom-layout-card-padding: "3.3vw"
+
+  # Sidebar clock / text
+  sidebar-time-font-size: "5.2vw"
+  sidebar-time-line-height: "4.3vw"
+  sidebar-font-size: "1.42vw"
+  sidebar-line-height: "2vw"
+
+  # Bar card
+  bar-card-color: "#27272a"
+
+  # Button card (vw-based for tablet scaling)
+  button-card-font-size: "1.35vw"
+  button-card-font-weight: "500"
+  button-card-letter-spacing: "-0.02vw"
+  button-card-border-radius: "10%"
+  z-axis-adjustment: "0.05vw"
+  button-card-light-color-temp: "hsl(213, 58%, 40%)"
+
+  # Footer card
+  footer-card-font-size: "1.22vw"
+  footer-card-icon-size: "1.5vw"
+  footer-card-padding-v: "0.7vw"
+  footer-card-padding-h: "1.1vw"
+  footer-card-border-radius: "0.65vw"
+
+  # Footer notification badge
+  footer-notify-font-size: "0.9vw"
+  footer-notify-box-size: "1.8vw"
+  footer-notify-top: "-0.9vw"
+  footer-notify-right: "-1vw"
+
+  # ──────────────────────────────────────────────────────────
+  #  BROWSER_MOD POPUP VARIABLES
+  # ──────────────────────────────────────────────────────────
+  dialog-backdrop-filter: "blur(1.8em) brightness(0.6) saturate(0.8)"
+  popup-background-color: "rgba(24,24,27,0.92)"
+  popup-border-width: "1px"
+  popup-border-radius: "0.8em"
+  popup-padding-x: "0px"
+  popup-padding-y: "0px"
+  popup-min-width: "440px"
+
+  # shadcn-tablet popup sub-variables
+  shadcn-popup-header-color: "rgba(39,39,42,0.6)"
+  shadcn-popup-content-padding: "1.1em 2.2em 1.6em 1.5em"
+  shadcn-popup-button-padding: "0.1em 2em 1.8em 2em"
+  shadcn-popup-border-style: "1px solid rgba(63,63,70,0.5)"
+  shadcn-popup-align-dialog: "center"
+  shadcn-popup-margin-top: "0px"
+
+  # ──────────────────────────────────────────────────────────
+  #  CARD-MOD
+  # ──────────────────────────────────────────────────────────
+  card-mod-theme: shadcn-tablet
+
+  # ── Background ────────────────────────────────────────────
+  card-mod-root: |
+    #view {
+      background: url('/local/background.png') !important;
+      background-size: cover !important;
+    }
+
+  # ── View-level responsive CSS ─────────────────────────────
+  card-mod-view-yaml: |
+    .: |
+      hui-view {
+        background: none !important;
+      }
+
+    ####################################################
+    #                                                  #
+    #              GRID CARD HEADINGS                  #
+    #                                                  #
+    ####################################################
+
+    grid-layout$:
+      hui-grid-card:
+        .: |
+          hui-grid-card {
+            padding-bottom: 1vw;
+          }
+        $: |
+          /* desktop */
+          h1 {
+            font-size: 2.5vw !important;
+            line-height: 0 !important;
+            font-weight: 600 !important;
+            color: rgba(250, 250, 250, 0.7) !important;
+            padding: 0.2vw 0 2vw 0 !important;
+            letter-spacing: -0.02em !important;
+            font-family: SF Pro Text, system-ui, sans-serif !important;
+            width: 100%;
+          }
+          /* portrait tablet */
+          @media screen and (max-width: 1200px) {
+            h1 {
+              font-size: 3.3vw !important;
+              line-height: 1.1vw !important;
+            }
+          }
+          /* phone */
+          @media screen and (max-width: 800px) {
+            h1 {
+              font-size: 5.5vw !important;
+              line-height: 6vw !important;
+              margin: 2vw 0 0 0 !important;
+            }
+          }
+
+    ####################################################
+    #                                                  #
+    #               SWIPE CARD MARGIN                  #
+    #                                                  #
+    ####################################################
+
+        $swipe-card$:
+          .: |
+            div {
+              height: 100%;
+            }
+            .swiper-container {
+              margin: -1.5vw !important;
+              padding: 1.5vw !important;
+            }
+          hui-horizontal-stack-card$:
+            .: |
+              hui-conditional-card {
+                margin: 0 0.15vh 0 0 !important;
+              }
+
+    ####################################################
+    #                                                  #
+    #            SIDEBAR VERTICAL-STACK                #
+    #                                                  #
+    ####################################################
+
+    grid-layout$hui-vertical-stack-card$: |
+      #root {
+        background-color: rgba(9, 9, 11, 0.25);
+        backdrop-filter: blur(12px) saturate(0.9);
+        -webkit-backdrop-filter: blur(12px) saturate(0.9);
+        border-radius: 0;
+        border-right: 1px solid rgba(39, 39, 42, 0.35);
+        min-height: 100vh;
+      }
+      /* phone */
+      @media screen and (max-width: 800px) {
+        #root {
+          background-color: rgba(0,0,0,0);
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          border-right: none;
+          min-height: 100%;
+          margin-left: -0.8%;
+          margin-bottom: -6%;
+        }
+      }
+
+    ####################################################
+    #                                                  #
+    #             SIDEBAR LAUNDRY TIMER                #
+    #                                                  #
+    ####################################################
+
+    grid-layout$hui-vertical-stack-card$hui-conditional-card:
+      .: |
+        hui-conditional-card {
+          display: flex;
+          justify-content: center;
+        }
+        /* phone */
+        @media screen and (max-width: 800px) {
+          hui-conditional-card > button-card {
+            zoom: 250%;
+            width: 100%;
+            filter: contrast(85%);
+          }
+        }
+
+    ####################################################
+    #                                                  #
+    #                    FOOTER                        #
+    #                                                  #
+    ####################################################
+
+    grid-layout$hui-horizontal-stack-card:
+      $: |
+        #root {
+          flex-wrap: wrap;
+          justify-content: center;
+          overflow: visible;
+          margin-top: -1.95vw !important;
+          padding-bottom: 2.5em;
+        }
+        @media screen and (min-width: 1200px) {
+          #root {
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            margin-top: -1.6vh;
+            padding-bottom: 0;
+          }
+        }
+        /* phone */
+        @media screen and (max-width: 800px) {
+          #root {
+            padding-top: 4vw !important;
+          }
+        }
+
+  # ── Card-level CSS ────────────────────────────────────────
+  card-mod-card: |
+    /* ── Card header typography ─────────────────────────── */
+    .header .card-header {
+      letter-spacing: -0.015em;
+      font-size: 1.6em;
+      font-weight: 500;
+      padding: 0.8em 0 0 1.3em;
+      line-height: initial;
+      cursor: default;
+      color: rgba(250, 250, 250, 0.9);
+      font-family: SF Pro Text, system-ui, sans-serif;
+    }
+
+    /* ── Popup content padding ──────────────────────────── */
+    .content .card-content {
+      padding: var(--shadcn-popup-content-padding);
+    }
+
+    /* ── shadcn zinc card surface ───────────────────────── */
+    ha-card {
+      background: var(--ha-card-background-color) !important;
+      border: 1px solid rgba(39, 39, 42, 0.45) !important;
+      border-radius: var(--ha-card-border-radius) !important;
+      backdrop-filter: blur(8px) saturate(1.1);
+      -webkit-backdrop-filter: blur(8px) saturate(1.1);
+      transition: border-color 0.2s ease;
+    }
+
+    ha-card:hover {
+      border-color: rgba(63, 63, 70, 0.7) !important;
+    }
+
+    /* * * * * * * * * * * * * * * * * *
+     *                                 *
+     *         CUSTOM BAR CARD         *
+     *                                 *
+     * * * * * * * * * * * * * * * * * */
+
+    .type-custom-bar-card bar-card-name {
+      padding-left: 0.25em;
+      letter-spacing: -0.01em;
+    }
+
+    .type-custom-bar-card bar-card-iconbar {
+      padding-left: 0.23em;
+    }
+
+    .type-custom-bar-card bar-card-value {
+      font-size: 0.9em;
+      font-weight: 400;
+      color: #a1a1aa;
+      letter-spacing: 0.01em;
+      text-shadow: none;
+      margin-right: auto;
+    }
+
+    .type-custom-bar-card bar-card-backgroundbar {
+      background: none;
+    }
+
+    .type-custom-bar-card bar-card-background {
+      background: radial-gradient(circle, rgba(39,39,42,0.15) 0%, rgba(9,9,11,0.25) 75%);
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+      border-radius: 0.3em;
+      overflow: hidden;
+    }
+
+  # ── More-info dialog ──────────────────────────────────────
+  card-mod-more-info-yaml: |
+    .: |
+      :host {
+        --ha-card-border-width: 0;
+      }
+
+      ha-dialog {
+        --vertical-align-dialog: var(--shadcn-popup-align-dialog) !important;
+        --dialog-surface-margin-top: var(--shadcn-popup-margin-top) !important;
+      }
+
+      ha-dialog > div:focus {
+        outline: none;
+      }
+
+      ha-dialog > div.content > div.container {
+        padding: 0 !important;
+      }
+
+      ha-dialog-header {
+        font-family: var(--primary-font-family);
+        background-color: var(--shadcn-popup-header-color);
+        border-bottom: var(--shadcn-popup-border-style);
+      }
+
+    ha-dialog-header$header: |
+      div.header-bar {
+        padding: 10px 17px 8px 17px;
+      }
+
+    ha-dialog$: |
+      div.mdc-dialog__surface {
+        background-color: var(--popup-background-color) !important;
+        backdrop-filter: var(--dialog-backdrop-filter) !important;
+        -webkit-backdrop-filter: var(--dialog-backdrop-filter) !important;
+        border: 1px solid rgba(39, 39, 42, 0.5) !important;
+        border-radius: var(--popup-border-radius) !important;
+      }

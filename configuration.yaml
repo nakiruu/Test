@@ -1,0 +1,272 @@
+# ============================================================
+#  Home Assistant — configuration.yaml
+#  Theme: shadcn-tablet  |  Dashboard: lovelace/dashboard.yaml
+#
+#  Demo entities use input_boolean / input_number / input_select
+#  so the dashboard is fully interactive without real devices.
+#  Replace them with real entity IDs as you add integrations.
+# ============================================================
+
+homeassistant:
+  name: "My Home"
+  latitude: !secret home_latitude
+  longitude: !secret home_longitude
+  elevation: 52
+  unit_system: us_customary
+  currency: USD
+  time_zone: America/Los_Angeles
+  country: US
+  external_url: !secret external_url
+  internal_url: !secret internal_url
+
+# ── Frontend / Theme ─────────────────────────────────────────
+frontend:
+  themes: !include_dir_merge_named themes/
+
+# ── Lovelace (YAML mode) ─────────────────────────────────────
+lovelace:
+  mode: yaml
+  resources:
+    # HACS custom cards — install via HACS before first run
+    - url: /hacsfiles/lovelace-card-mod/card-mod.js
+      type: module
+    - url: /hacsfiles/browser_mod/browser-mod.js
+      type: module
+    - url: /hacsfiles/lovelace-layout-card/layout-card.js
+      type: module
+    - url: /hacsfiles/lovelace-button-card/button-card.js
+      type: module
+    - url: /hacsfiles/bar-card/bar-card.js
+      type: module
+    - url: /hacsfiles/mini-graph-card/mini-graph-card-bundle.js
+      type: module
+    - url: /hacsfiles/lovelace-mushroom/mushroom.js
+      type: module
+  dashboards:
+    shadcn-home:
+      mode: yaml
+      title: Home
+      icon: mdi:home-variant
+      show_in_sidebar: true
+      filename: lovelace/dashboard.yaml
+
+# ── Automation / Script / Scene includes ─────────────────────
+automation: !include automations.yaml
+script:     !include scripts.yaml
+scene:      !include scenes.yaml
+
+# ── Time & Date Sensors ──────────────────────────────────────
+sensor:
+  - platform: time_date
+    display_options:
+      - time
+      - date
+      - date_time_iso
+      - time_date
+      - time_utc
+      - beat
+
+# ── Demo Light Controls ──────────────────────────────────────
+input_boolean:
+  living_room_light:
+    name: "Living Room"
+    icon: mdi:sofa-outline
+
+  bedroom_light:
+    name: "Bedroom"
+    icon: mdi:bed-outline
+
+  kitchen_light:
+    name: "Kitchen"
+    icon: mdi:silverware-fork-knife
+
+  bathroom_light:
+    name: "Bathroom"
+    icon: mdi:shower
+
+  outdoor_front_light:
+    name: "Front Porch"
+    icon: mdi:outdoor-lamp
+
+  outdoor_back_light:
+    name: "Back Yard"
+    icon: mdi:string-lights
+
+  # ── Appliances ───────────────────────────────────────────
+  tv_power:
+    name: "TV"
+    icon: mdi:television
+
+  dishwasher_running:
+    name: "Dishwasher"
+    icon: mdi:dishwasher
+
+  washing_machine_running:
+    name: "Washing Machine"
+    icon: mdi:washing-machine
+
+  # ── Presence / Modes ─────────────────────────────────────
+  guest_mode:
+    name: "Guest Mode"
+    icon: mdi:account-multiple-outline
+
+  do_not_disturb:
+    name: "Do Not Disturb"
+    icon: mdi:bell-off-outline
+
+  alarm_armed:
+    name: "Alarm"
+    icon: mdi:shield-home-outline
+
+# ── Demo Climate Controls ────────────────────────────────────
+input_number:
+  # Simulated sensor readings — replace with real sensor entity IDs in cards
+  indoor_temperature:
+    name: "Indoor Temperature"
+    min: 60
+    max: 90
+    step: 0.5
+    unit_of_measurement: "°F"
+    initial: 72
+    icon: mdi:thermometer
+
+  indoor_humidity:
+    name: "Indoor Humidity"
+    min: 20
+    max: 80
+    step: 1
+    unit_of_measurement: "%"
+    initial: 48
+    icon: mdi:water-percent
+
+  outdoor_temperature:
+    name: "Outdoor Temperature"
+    min: 10
+    max: 110
+    step: 0.5
+    unit_of_measurement: "°F"
+    initial: 68
+    icon: mdi:thermometer-chevron-up
+
+  thermostat_target:
+    name: "Target Temperature"
+    min: 60
+    max: 85
+    step: 0.5
+    unit_of_measurement: "°F"
+    initial: 72
+    icon: mdi:thermostat
+
+  # Light brightness sliders
+  living_room_brightness:
+    name: "Living Room Brightness"
+    min: 0
+    max: 100
+    step: 5
+    unit_of_measurement: "%"
+    initial: 80
+    icon: mdi:brightness-6
+
+  bedroom_brightness:
+    name: "Bedroom Brightness"
+    min: 0
+    max: 100
+    step: 5
+    unit_of_measurement: "%"
+    initial: 60
+    icon: mdi:brightness-6
+
+  # Media volume
+  media_volume:
+    name: "Volume"
+    min: 0
+    max: 100
+    step: 1
+    unit_of_measurement: "%"
+    initial: 35
+    icon: mdi:volume-high
+
+# ── Selectors ────────────────────────────────────────────────
+input_select:
+  home_mode:
+    name: "Home Mode"
+    options:
+      - Home
+      - Away
+      - Sleep
+      - Vacation
+    initial: Home
+    icon: mdi:home-account
+
+  media_source:
+    name: "Media Source"
+    options:
+      - "Off"
+      - Netflix
+      - Spotify
+      - YouTube
+      - Game Console
+      - Cable TV
+    initial: "Off"
+    icon: mdi:remote
+
+  scene_select:
+    name: "Scene"
+    options:
+      - Morning
+      - Day
+      - Evening
+      - Night
+      - Movie
+      - Custom
+    initial: Day
+    icon: mdi:palette
+
+# ── Laundry Timer (referenced by sidebar in theme) ───────────
+timer:
+  laundry:
+    name: "Laundry"
+    duration: "00:45:00"
+    icon: mdi:washing-machine
+    restore: true
+
+# ── Counter ──────────────────────────────────────────────────
+counter:
+  motion_today:
+    name: "Motion Today"
+    initial: 0
+    step: 1
+    icon: mdi:motion-sensor
+
+# ── Template Sensors ─────────────────────────────────────────
+template:
+  - sensor:
+      - name: "HVAC Status"
+        icon: mdi:hvac
+        state: >
+          {% set target = states('input_number.thermostat_target') | float %}
+          {% set current = states('input_number.indoor_temperature') | float %}
+          {% if current < target - 0.5 %}Heating
+          {% elif current > target + 0.5 %}Cooling
+          {% else %}Idle{% endif %}
+
+      - name: "Active Lights"
+        icon: mdi:lightbulb-group
+        unit_of_measurement: "lights"
+        state: >
+          {% set lights = [
+            'input_boolean.living_room_light',
+            'input_boolean.bedroom_light',
+            'input_boolean.kitchen_light',
+            'input_boolean.bathroom_light',
+            'input_boolean.outdoor_front_light',
+            'input_boolean.outdoor_back_light'
+          ] %}
+          {{ lights | select('is_state', 'on') | list | count }}
+
+      - name: "Welcome Message"
+        state: >
+          {% set h = now().hour %}
+          {% if h < 12 %}Good morning
+          {% elif h < 17 %}Good afternoon
+          {% else %}Good evening{% endif %}

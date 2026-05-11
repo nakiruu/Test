@@ -1,0 +1,1277 @@
+# ============================================================
+#  lovelace/dashboard.yaml — shadcn-tablet Home Assistant UI
+#
+#  Required HACS cards:
+#    - card-mod          (theme CSS injection)
+#    - browser_mod       (popup variables)
+#    - layout-card       (grid layout engine)
+#    - button-card       (styled toggle/nav buttons)
+#    - bar-card          (sensor bar charts)
+#    - mini-graph-card   (sparkline graphs)
+#    - mushroom          (compact entity chips)
+#
+#  Put a background image at config/www/background.png
+# ============================================================
+
+title: "My Home"
+
+# ── Reusable button-card templates ───────────────────────────
+button_card_templates:
+
+  # Standard light / appliance toggle
+  light_button:
+    show_state: false
+    show_icon: true
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    state:
+      - value: "on"
+        color: "rgb(49, 130, 183)"
+        styles:
+          card:
+            - background: "rgba(49, 130, 183, 0.12) !important"
+            - border-color: "rgba(49, 130, 183, 0.40) !important"
+      - value: "off"
+        color: "#52525b"
+    styles:
+      card:
+        - background: "rgba(24,24,27,0.88)"
+        - border: "1px solid rgba(39,39,42,0.45)"
+        - border-radius: "var(--ha-card-border-radius)"
+        - backdrop-filter: "blur(8px) saturate(1.1)"
+        - padding: "1.4vw 1vw"
+        - transition: "all 0.2s ease"
+        - font-family: "var(--primary-font-family)"
+        - cursor: "pointer"
+      icon:
+        - width: "2.4vw"
+        - color: "inherit"
+        - transition: "color 0.2s ease"
+      name:
+        - font-size: "var(--button-card-font-size)"
+        - font-weight: "var(--button-card-font-weight)"
+        - letter-spacing: "var(--button-card-letter-spacing)"
+        - color: "var(--primary-text-color)"
+        - padding-top: "0.5vw"
+
+  # Footer navigation chip
+  nav_chip:
+    show_state: false
+    show_icon: true
+    tap_action:
+      action: navigate
+    styles:
+      card:
+        - background: "var(--chip-background-color)"
+        - border: "1px solid rgba(39,39,42,0.45)"
+        - border-radius: "var(--footer-card-border-radius)"
+        - padding: "var(--footer-card-padding-v) var(--footer-card-padding-h)"
+        - backdrop-filter: "blur(6px)"
+        - font-family: "var(--primary-font-family)"
+        - transition: "border-color 0.2s ease"
+        - cursor: "pointer"
+      icon:
+        - width: "var(--footer-card-icon-size)"
+        - color: "var(--secondary-text-color)"
+      name:
+        - font-size: "var(--footer-card-font-size)"
+        - color: "var(--primary-text-color)"
+        - font-weight: "500"
+
+  # Transparent/ghost card (headings, spacers)
+  ghost:
+    show_icon: false
+    show_state: false
+    styles:
+      card:
+        - background: "none"
+        - border: "none"
+        - box-shadow: "none"
+        - padding: "0"
+
+  # Sidebar info chip (no interaction)
+  sidebar_stat:
+    show_icon: true
+    show_state: true
+    show_name: true
+    tap_action:
+      action: none
+    styles:
+      card:
+        - background: "none"
+        - border: "none"
+        - box-shadow: "none"
+        - padding: "0.4vw 0 0.4vw 1.5vw"
+        - text-align: "left"
+        - justify-content: "flex-start"
+      grid:
+        - grid-template-areas: '"i n" "i s"'
+        - grid-template-columns: "min-content auto"
+        - grid-template-rows: "auto auto"
+      icon:
+        - width: "1.6vw"
+        - color: "var(--secondary-text-color)"
+        - margin-right: "0.6vw"
+      name:
+        - font-size: "var(--sidebar-font-size)"
+        - color: "var(--secondary-text-color)"
+        - font-weight: "400"
+        - text-align: "left"
+      state:
+        - font-size: "1.6vw"
+        - color: "var(--primary-text-color)"
+        - font-weight: "500"
+        - text-align: "left"
+
+  # Scene quick-launch
+  scene_button:
+    show_state: false
+    tap_action:
+      action: call-service
+    styles:
+      card:
+        - background: "rgba(24,24,27,0.88)"
+        - border: "1px solid rgba(39,39,42,0.45)"
+        - border-radius: "var(--ha-card-border-radius)"
+        - padding: "1vw 0.8vw"
+        - font-family: "var(--primary-font-family)"
+        - cursor: "pointer"
+      icon:
+        - width: "1.8vw"
+        - color: "var(--secondary-text-color)"
+      name:
+        - font-size: "1.15vw"
+        - color: "var(--primary-text-color)"
+        - font-weight: "500"
+
+# ── Views ─────────────────────────────────────────────────────
+views:
+
+  # ══════════════════════════════════════════════════════════
+  #  VIEW 1 — OVERVIEW  (grid-layout: sidebar + main + footer)
+  # ══════════════════════════════════════════════════════════
+  - title: Overview
+    path: home
+    icon: mdi:home-variant-outline
+    type: custom:layout-card
+    layout_type: custom:grid-layout
+    layout:
+      grid-template-columns: "20vw 1fr"
+      grid-template-rows: "1fr auto"
+      grid-template-areas: |
+        "sidebar main"
+        "footer  footer"
+      grid-gap: "0px"
+      margin: "0px"
+      padding: "0px"
+      mediaquery:
+        "(max-width: 1200px)":
+          grid-template-columns: "24vw 1fr"
+        "(max-width: 800px)":
+          grid-template-columns: "1fr"
+          grid-template-areas: |
+            "main"
+            "sidebar"
+            "footer"
+
+    cards:
+
+      # ─────────────────────────────────────────────────────
+      #  SIDEBAR
+      # ─────────────────────────────────────────────────────
+      - type: vertical-stack
+        view_layout:
+          grid-area: sidebar
+        cards:
+
+          # Clock
+          - type: custom:button-card
+            entity: sensor.time
+            show_name: false
+            show_icon: false
+            show_state: true
+            styles:
+              card:
+                - background: "none"
+                - border: "none"
+                - box-shadow: "none"
+                - padding: "2.2vw 0 0 1.5vw"
+                - text-align: "left"
+              state:
+                - font-size: "var(--sidebar-time-font-size)"
+                - color: "var(--primary-text-color)"
+                - font-weight: "200"
+                - letter-spacing: "-0.04em"
+                - line-height: "var(--sidebar-time-line-height)"
+                - font-family: "var(--primary-font-family)"
+
+          # Date
+          - type: custom:button-card
+            entity: sensor.date
+            show_name: false
+            show_icon: false
+            show_state: true
+            styles:
+              card:
+                - background: "none"
+                - border: "none"
+                - box-shadow: "none"
+                - padding: "0.3vw 0 1.5vw 1.5vw"
+                - text-align: "left"
+              state:
+                - font-size: "var(--sidebar-font-size)"
+                - color: "var(--secondary-text-color)"
+                - font-weight: "400"
+                - font-family: "var(--primary-font-family)"
+
+          # Welcome message + greeting
+          - type: custom:button-card
+            entity: sensor.welcome_message
+            show_name: false
+            show_icon: false
+            show_state: true
+            styles:
+              card:
+                - background: "none"
+                - border: "none"
+                - box-shadow: "none"
+                - padding: "0 0 1vw 1.5vw"
+                - text-align: "left"
+              state:
+                - font-size: "1.3vw"
+                - color: "rgba(250,250,250,0.5)"
+                - font-weight: "400"
+                - font-style: "italic"
+                - font-family: "var(--primary-font-family)"
+
+          # ── Divider ──
+          - type: custom:button-card
+            template: ghost
+            styles:
+              card:
+                - background: "rgba(39,39,42,0.45)"
+                - height: "1px"
+                - margin: "0.3vw 1.2vw 1vw"
+
+          # Outdoor temperature
+          - type: custom:button-card
+            entity: input_number.outdoor_temperature
+            name: "Outdoor"
+            icon: mdi:thermometer-chevron-up
+            show_state: true
+            template: sidebar_stat
+
+          # Indoor temperature
+          - type: custom:button-card
+            entity: input_number.indoor_temperature
+            name: "Indoor"
+            icon: mdi:home-thermometer-outline
+            show_state: true
+            template: sidebar_stat
+
+          # Humidity
+          - type: custom:button-card
+            entity: input_number.indoor_humidity
+            name: "Humidity"
+            icon: mdi:water-percent
+            show_state: true
+            template: sidebar_stat
+
+          # Active lights count
+          - type: custom:button-card
+            entity: sensor.active_lights
+            name: "Lights On"
+            icon: mdi:lightbulb-group-outline
+            show_state: true
+            template: sidebar_stat
+
+          # ── Divider ──
+          - type: custom:button-card
+            template: ghost
+            styles:
+              card:
+                - background: "rgba(39,39,42,0.45)"
+                - height: "1px"
+                - margin: "1vw 1.2vw"
+
+          # Home Mode selector
+          - type: entity
+            entity: input_select.home_mode
+            name: "Mode"
+            card_mod:
+              style: |
+                ha-card {
+                  background: none !important;
+                  border: none !important;
+                  box-shadow: none !important;
+                  margin: 0.3vw 0.8vw;
+                }
+                .card-content {
+                  padding: 8px 16px;
+                }
+
+          # Do Not Disturb toggle
+          - type: custom:button-card
+            entity: input_boolean.do_not_disturb
+            name: "Do Not Disturb"
+            icon: mdi:bell-off-outline
+            template: light_button
+            styles:
+              card:
+                - padding: "0.9vw"
+                - margin: "0.4vw 0.8vw"
+                - width: "calc(100% - 1.6vw)"
+
+          # Guest Mode toggle
+          - type: custom:button-card
+            entity: input_boolean.guest_mode
+            name: "Guest Mode"
+            icon: mdi:account-multiple-outline
+            template: light_button
+            styles:
+              card:
+                - padding: "0.9vw"
+                - margin: "0.3vw 0.8vw"
+                - width: "calc(100% - 1.6vw)"
+
+          # Alarm toggle
+          - type: custom:button-card
+            entity: input_boolean.alarm_armed
+            name: "Alarm"
+            icon: mdi:shield-home-outline
+            template: light_button
+            styles:
+              card:
+                - padding: "0.9vw"
+                - margin: "0.3vw 0.8vw"
+                - width: "calc(100% - 1.6vw)"
+
+          # ── Divider ──
+          - type: custom:button-card
+            template: ghost
+            styles:
+              card:
+                - background: "rgba(39,39,42,0.45)"
+                - height: "1px"
+                - margin: "1vw 1.2vw"
+
+          # Laundry Timer (only shown when active)
+          - type: conditional
+            conditions:
+              - entity: timer.laundry
+                state_not: idle
+            card:
+              type: custom:button-card
+              entity: timer.laundry
+              name: "Laundry"
+              icon: mdi:washing-machine
+              show_state: true
+              styles:
+                card:
+                  - background: "rgba(49,130,183,0.12)"
+                  - border: "1px solid rgba(49,130,183,0.35)"
+                  - border-radius: "var(--ha-card-border-radius)"
+                  - margin: "0.5vw 0.8vw"
+                  - width: "calc(100% - 1.6vw)"
+                  - padding: "1vw"
+                icon:
+                  - color: "rgb(49,130,183)"
+                  - width: "2vw"
+                name:
+                  - font-size: "var(--button-card-font-size)"
+                  - color: "var(--primary-text-color)"
+                state:
+                  - font-size: "var(--sidebar-font-size)"
+                  - color: "var(--secondary-text-color)"
+
+      # ─────────────────────────────────────────────────────
+      #  MAIN CONTENT
+      # ─────────────────────────────────────────────────────
+      - type: grid
+        view_layout:
+          grid-area: main
+        columns: 4
+        square: true
+        cards:
+
+          # ── Section heading: Lights ──
+          - type: custom:button-card
+            name: "Lights"
+            template: ghost
+            styles:
+              card:
+                - grid-column: "1 / -1"
+                - padding: "2vw 0 0.5vw 0.5vw"
+                - text-align: "left"
+              name:
+                - font-size: "2.2vw"
+                - font-weight: "600"
+                - color: "rgba(250,250,250,0.7)"
+                - letter-spacing: "-0.02em"
+                - font-family: "var(--primary-font-family)"
+
+          # Light buttons
+          - type: custom:button-card
+            entity: input_boolean.living_room_light
+            name: "Living Room"
+            icon: mdi:sofa-outline
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.bedroom_light
+            name: "Bedroom"
+            icon: mdi:bed-outline
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.kitchen_light
+            name: "Kitchen"
+            icon: mdi:silverware-fork-knife
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.bathroom_light
+            name: "Bathroom"
+            icon: mdi:shower
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.outdoor_front_light
+            name: "Front Porch"
+            icon: mdi:outdoor-lamp
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.outdoor_back_light
+            name: "Back Yard"
+            icon: mdi:string-lights
+            template: light_button
+
+          # Goodnight script shortcut
+          - type: custom:button-card
+            entity: script.goodnight
+            name: "Goodnight"
+            icon: mdi:weather-night
+            tap_action:
+              action: call-service
+              service: script.goodnight
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - padding: "1.4vw 1vw"
+                - transition: "all 0.2s ease"
+                - font-family: "var(--primary-font-family)"
+                - cursor: "pointer"
+              icon:
+                - width: "2.4vw"
+                - color: "#71717a"
+              name:
+                - font-size: "var(--button-card-font-size)"
+                - font-weight: "500"
+                - color: "var(--primary-text-color)"
+
+          # All lights off
+          - type: custom:button-card
+            name: "All Off"
+            icon: mdi:lightbulb-off-outline
+            tap_action:
+              action: call-service
+              service: script.all_lights_off
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - padding: "1.4vw 1vw"
+                - font-family: "var(--primary-font-family)"
+                - cursor: "pointer"
+              icon:
+                - width: "2.4vw"
+                - color: "#71717a"
+              name:
+                - font-size: "var(--button-card-font-size)"
+                - font-weight: "500"
+                - color: "var(--primary-text-color)"
+
+          # ── Section heading: Climate ──
+          - type: custom:button-card
+            name: "Climate"
+            template: ghost
+            styles:
+              card:
+                - grid-column: "1 / -1"
+                - padding: "2vw 0 0.5vw 0.5vw"
+                - text-align: "left"
+              name:
+                - font-size: "2.2vw"
+                - font-weight: "600"
+                - color: "rgba(250,250,250,0.7)"
+                - letter-spacing: "-0.02em"
+                - font-family: "var(--primary-font-family)"
+
+          # Current indoor temp (spans 2 cols)
+          - type: custom:button-card
+            entity: input_number.indoor_temperature
+            name: "Indoor Temp"
+            icon: mdi:home-thermometer-outline
+            show_state: true
+            tap_action:
+              action: more-info
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - grid-column: "span 2"
+                - padding: "1.5vw"
+                - font-family: "var(--primary-font-family)"
+              icon:
+                - width: "2.4vw"
+                - color: "var(--secondary-text-color)"
+              name:
+                - font-size: "var(--button-card-font-size)"
+                - color: "var(--secondary-text-color)"
+              state:
+                - font-size: "2.6vw"
+                - font-weight: "300"
+                - color: "var(--primary-text-color)"
+
+          # Thermostat target (spans 2 cols)
+          - type: entities
+            title: "Thermostat"
+            show_header_toggle: false
+            card_mod:
+              style: |
+                ha-card {
+                  grid-column: span 2;
+                  background: rgba(24,24,27,0.88) !important;
+                  border: 1px solid rgba(39,39,42,0.45) !important;
+                  border-radius: var(--ha-card-border-radius) !important;
+                  backdrop-filter: blur(8px);
+                }
+                .card-header {
+                  padding: 1vw 1.2vw 0 !important;
+                  font-size: 1.3vw !important;
+                  color: rgba(250,250,250,0.7) !important;
+                }
+            entities:
+              - entity: input_number.thermostat_target
+                name: "Target"
+              - entity: sensor.hvac_status
+                name: "Status"
+
+          # Humidity display
+          - type: custom:button-card
+            entity: input_number.indoor_humidity
+            name: "Humidity"
+            icon: mdi:water-percent
+            show_state: true
+            tap_action:
+              action: more-info
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - padding: "1.4vw 1vw"
+                - font-family: "var(--primary-font-family)"
+              icon:
+                - width: "2.4vw"
+                - color: "var(--secondary-text-color)"
+              name:
+                - font-size: "var(--button-card-font-size)"
+                - color: "var(--secondary-text-color)"
+              state:
+                - font-size: "2vw"
+                - font-weight: "300"
+                - color: "var(--primary-text-color)"
+
+          # Outdoor temp tile
+          - type: custom:button-card
+            entity: input_number.outdoor_temperature
+            name: "Outdoor"
+            icon: mdi:thermometer
+            show_state: true
+            tap_action:
+              action: more-info
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - padding: "1.4vw 1vw"
+                - font-family: "var(--primary-font-family)"
+              icon:
+                - width: "2.4vw"
+                - color: "var(--secondary-text-color)"
+              name:
+                - font-size: "var(--button-card-font-size)"
+                - color: "var(--secondary-text-color)"
+              state:
+                - font-size: "2vw"
+                - font-weight: "300"
+                - color: "var(--primary-text-color)"
+
+          # ── Section heading: Media ──
+          - type: custom:button-card
+            name: "Media"
+            template: ghost
+            styles:
+              card:
+                - grid-column: "1 / -1"
+                - padding: "2vw 0 0.5vw 0.5vw"
+                - text-align: "left"
+              name:
+                - font-size: "2.2vw"
+                - font-weight: "600"
+                - color: "rgba(250,250,250,0.7)"
+                - letter-spacing: "-0.02em"
+                - font-family: "var(--primary-font-family)"
+
+          # TV power
+          - type: custom:button-card
+            entity: input_boolean.tv_power
+            name: "TV"
+            icon: mdi:television
+            template: light_button
+
+          # Media source selector
+          - type: entities
+            show_header_toggle: false
+            card_mod:
+              style: |
+                ha-card {
+                  grid-column: span 2;
+                  background: rgba(24,24,27,0.88) !important;
+                  border: 1px solid rgba(39,39,42,0.45) !important;
+                  border-radius: var(--ha-card-border-radius) !important;
+                  backdrop-filter: blur(8px);
+                }
+            entities:
+              - entity: input_select.media_source
+                name: "Source"
+
+          # Volume slider
+          - type: entities
+            show_header_toggle: false
+            card_mod:
+              style: |
+                ha-card {
+                  background: rgba(24,24,27,0.88) !important;
+                  border: 1px solid rgba(39,39,42,0.45) !important;
+                  border-radius: var(--ha-card-border-radius) !important;
+                  backdrop-filter: blur(8px);
+                }
+            entities:
+              - entity: input_number.media_volume
+                name: "Volume"
+
+          # ── Scenes row ──
+          - type: custom:button-card
+            name: "Scenes"
+            template: ghost
+            styles:
+              card:
+                - grid-column: "1 / -1"
+                - padding: "2vw 0 0.5vw 0.5vw"
+                - text-align: "left"
+              name:
+                - font-size: "2.2vw"
+                - font-weight: "600"
+                - color: "rgba(250,250,250,0.7)"
+                - letter-spacing: "-0.02em"
+                - font-family: "var(--primary-font-family)"
+
+          - type: custom:button-card
+            name: "Morning"
+            icon: mdi:weather-sunset-up
+            template: scene_button
+            tap_action:
+              action: call-service
+              service: scene.turn_on
+              service_data:
+                entity_id: scene.morning
+
+          - type: custom:button-card
+            name: "Day"
+            icon: mdi:weather-sunny
+            template: scene_button
+            tap_action:
+              action: call-service
+              service: scene.turn_on
+              service_data:
+                entity_id: scene.day
+
+          - type: custom:button-card
+            name: "Evening"
+            icon: mdi:weather-sunset-down
+            template: scene_button
+            tap_action:
+              action: call-service
+              service: scene.turn_on
+              service_data:
+                entity_id: scene.evening
+
+          - type: custom:button-card
+            name: "Movie"
+            icon: mdi:movie-open-outline
+            template: scene_button
+            tap_action:
+              action: call-service
+              service: scene.turn_on
+              service_data:
+                entity_id: scene.movie
+
+      # ─────────────────────────────────────────────────────
+      #  FOOTER — navigation bar
+      # ─────────────────────────────────────────────────────
+      - type: horizontal-stack
+        view_layout:
+          grid-area: footer
+        cards:
+          - type: custom:button-card
+            name: "Overview"
+            icon: mdi:home-variant-outline
+            template: nav_chip
+            tap_action:
+              action: navigate
+              navigation_path: /shadcn-home/home
+
+          - type: custom:button-card
+            name: "Lights"
+            icon: mdi:lightbulb-multiple-outline
+            template: nav_chip
+            tap_action:
+              action: navigate
+              navigation_path: /shadcn-home/lights
+
+          - type: custom:button-card
+            name: "Climate"
+            icon: mdi:thermostat
+            template: nav_chip
+            tap_action:
+              action: navigate
+              navigation_path: /shadcn-home/climate
+
+          - type: custom:button-card
+            name: "Media"
+            icon: mdi:play-circle-outline
+            template: nav_chip
+            tap_action:
+              action: navigate
+              navigation_path: /shadcn-home/media
+
+          - type: custom:button-card
+            name: "Security"
+            icon: mdi:shield-home-outline
+            template: nav_chip
+            tap_action:
+              action: navigate
+              navigation_path: /shadcn-home/security
+
+  # ══════════════════════════════════════════════════════════
+  #  VIEW 2 — LIGHTS
+  # ══════════════════════════════════════════════════════════
+  - title: Lights
+    path: lights
+    icon: mdi:lightbulb-multiple-outline
+    cards:
+
+      - type: grid
+        title: "Lights"
+        columns: 3
+        square: false
+        cards:
+
+          # ── Interior ──
+          - type: custom:button-card
+            name: "Interior"
+            template: ghost
+            styles:
+              card:
+                - grid-column: "1 / -1"
+                - padding: "1.5vw 0 0.5vw 0"
+                - text-align: "left"
+              name:
+                - font-size: "2vw"
+                - font-weight: "600"
+                - color: "rgba(250,250,250,0.6)"
+                - letter-spacing: "-0.02em"
+
+          # Living Room with brightness
+          - type: vertical-stack
+            cards:
+              - type: custom:button-card
+                entity: input_boolean.living_room_light
+                name: "Living Room"
+                icon: mdi:sofa-outline
+                template: light_button
+              - type: entities
+                show_header_toggle: false
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: rgba(24,24,27,0.60) !important;
+                      border: 1px solid rgba(39,39,42,0.35) !important;
+                      border-radius: 0 0 var(--ha-card-border-radius) var(--ha-card-border-radius) !important;
+                      margin-top: -6px;
+                    }
+                entities:
+                  - entity: input_number.living_room_brightness
+                    name: "Brightness"
+
+          # Bedroom with brightness
+          - type: vertical-stack
+            cards:
+              - type: custom:button-card
+                entity: input_boolean.bedroom_light
+                name: "Bedroom"
+                icon: mdi:bed-outline
+                template: light_button
+              - type: entities
+                show_header_toggle: false
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: rgba(24,24,27,0.60) !important;
+                      border: 1px solid rgba(39,39,42,0.35) !important;
+                      border-radius: 0 0 var(--ha-card-border-radius) var(--ha-card-border-radius) !important;
+                      margin-top: -6px;
+                    }
+                entities:
+                  - entity: input_number.bedroom_brightness
+                    name: "Brightness"
+
+          - type: custom:button-card
+            entity: input_boolean.kitchen_light
+            name: "Kitchen"
+            icon: mdi:silverware-fork-knife
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.bathroom_light
+            name: "Bathroom"
+            icon: mdi:shower
+            template: light_button
+
+          # ── Exterior ──
+          - type: custom:button-card
+            name: "Exterior"
+            template: ghost
+            styles:
+              card:
+                - grid-column: "1 / -1"
+                - padding: "2vw 0 0.5vw 0"
+                - text-align: "left"
+              name:
+                - font-size: "2vw"
+                - font-weight: "600"
+                - color: "rgba(250,250,250,0.6)"
+                - letter-spacing: "-0.02em"
+
+          - type: custom:button-card
+            entity: input_boolean.outdoor_front_light
+            name: "Front Porch"
+            icon: mdi:outdoor-lamp
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.outdoor_back_light
+            name: "Back Yard"
+            icon: mdi:string-lights
+            template: light_button
+
+          # ── Quick Actions ──
+          - type: custom:button-card
+            name: "Quick Actions"
+            template: ghost
+            styles:
+              card:
+                - grid-column: "1 / -1"
+                - padding: "2vw 0 0.5vw 0"
+                - text-align: "left"
+              name:
+                - font-size: "2vw"
+                - font-weight: "600"
+                - color: "rgba(250,250,250,0.6)"
+                - letter-spacing: "-0.02em"
+
+          - type: custom:button-card
+            name: "All Lights On"
+            icon: mdi:lightbulb-on-outline
+            tap_action:
+              action: call-service
+              service: script.all_lights_on
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - padding: "1.4vw 1vw"
+                - font-family: "var(--primary-font-family)"
+                - cursor: "pointer"
+              icon:
+                - width: "2.4vw"
+                - color: "#71717a"
+              name:
+                - font-size: "var(--button-card-font-size)"
+                - color: "var(--primary-text-color)"
+
+          - type: custom:button-card
+            name: "All Lights Off"
+            icon: mdi:lightbulb-off-outline
+            tap_action:
+              action: call-service
+              service: script.all_lights_off
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - padding: "1.4vw 1vw"
+                - font-family: "var(--primary-font-family)"
+                - cursor: "pointer"
+              icon:
+                - width: "2.4vw"
+                - color: "#71717a"
+              name:
+                - font-size: "var(--button-card-font-size)"
+                - color: "var(--primary-text-color)"
+
+  # ══════════════════════════════════════════════════════════
+  #  VIEW 3 — CLIMATE
+  # ══════════════════════════════════════════════════════════
+  - title: Climate
+    path: climate
+    icon: mdi:thermostat
+    cards:
+
+      - type: horizontal-stack
+        cards:
+
+          # Indoor temp — big display
+          - type: custom:button-card
+            entity: input_number.indoor_temperature
+            name: "Indoor Temperature"
+            icon: mdi:home-thermometer-outline
+            show_state: true
+            tap_action:
+              action: more-info
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - padding: "2vw"
+                - font-family: "var(--primary-font-family)"
+              icon:
+                - width: "3vw"
+                - color: "var(--secondary-text-color)"
+              name:
+                - font-size: "1.4vw"
+                - color: "var(--secondary-text-color)"
+              state:
+                - font-size: "4vw"
+                - font-weight: "200"
+                - letter-spacing: "-0.03em"
+                - color: "var(--primary-text-color)"
+
+          # Outdoor temp
+          - type: custom:button-card
+            entity: input_number.outdoor_temperature
+            name: "Outdoor Temperature"
+            icon: mdi:thermometer-chevron-up
+            show_state: true
+            tap_action:
+              action: more-info
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - padding: "2vw"
+                - font-family: "var(--primary-font-family)"
+              icon:
+                - width: "3vw"
+                - color: "var(--secondary-text-color)"
+              name:
+                - font-size: "1.4vw"
+                - color: "var(--secondary-text-color)"
+              state:
+                - font-size: "4vw"
+                - font-weight: "200"
+                - letter-spacing: "-0.03em"
+                - color: "var(--primary-text-color)"
+
+          # Humidity
+          - type: custom:button-card
+            entity: input_number.indoor_humidity
+            name: "Humidity"
+            icon: mdi:water-percent
+            show_state: true
+            styles:
+              card:
+                - background: "rgba(24,24,27,0.88)"
+                - border: "1px solid rgba(39,39,42,0.45)"
+                - border-radius: "var(--ha-card-border-radius)"
+                - backdrop-filter: "blur(8px)"
+                - padding: "2vw"
+                - font-family: "var(--primary-font-family)"
+              icon:
+                - width: "3vw"
+                - color: "var(--secondary-text-color)"
+              name:
+                - font-size: "1.4vw"
+                - color: "var(--secondary-text-color)"
+              state:
+                - font-size: "4vw"
+                - font-weight: "200"
+                - letter-spacing: "-0.03em"
+                - color: "var(--primary-text-color)"
+
+      # Thermostat control
+      - type: entities
+        title: "Thermostat Control"
+        card_mod:
+          style: |
+            ha-card {
+              background: rgba(24,24,27,0.88) !important;
+              border: 1px solid rgba(39,39,42,0.45) !important;
+              border-radius: var(--ha-card-border-radius) !important;
+              backdrop-filter: blur(8px);
+            }
+        entities:
+          - entity: input_number.thermostat_target
+            name: "Target Temperature"
+          - entity: sensor.hvac_status
+            name: "HVAC Status"
+
+      # Sensor bar overview
+      - type: custom:bar-card
+        title: "Sensor Overview"
+        card_mod:
+          style: |
+            ha-card {
+              background: rgba(24,24,27,0.88) !important;
+              border: 1px solid rgba(39,39,42,0.45) !important;
+              border-radius: var(--ha-card-border-radius) !important;
+              backdrop-filter: blur(8px);
+            }
+        entities:
+          - entity: input_number.indoor_temperature
+            name: "Indoor Temp"
+            min: 60
+            max: 90
+            color: "rgb(49,130,183)"
+            icon: mdi:home-thermometer-outline
+          - entity: input_number.outdoor_temperature
+            name: "Outdoor Temp"
+            min: 10
+            max: 110
+            color: "#52525b"
+            icon: mdi:thermometer
+          - entity: input_number.indoor_humidity
+            name: "Humidity"
+            min: 0
+            max: 100
+            color: "#71717a"
+            icon: mdi:water-percent
+
+      # Mini graph — temperature history (simulated via input_number)
+      - type: custom:mini-graph-card
+        title: "Indoor Temperature — 24 h"
+        entities:
+          - entity: input_number.indoor_temperature
+            name: Indoor
+        card_mod:
+          style: |
+            ha-card {
+              background: rgba(24,24,27,0.88) !important;
+              border: 1px solid rgba(39,39,42,0.45) !important;
+              border-radius: var(--ha-card-border-radius) !important;
+              backdrop-filter: blur(8px);
+            }
+        color: "rgb(49,130,183)"
+        line_width: 2
+        hours_to_show: 24
+        points_per_hour: 4
+        show:
+          labels: true
+          extrema: true
+          fill: true
+
+  # ══════════════════════════════════════════════════════════
+  #  VIEW 4 — MEDIA
+  # ══════════════════════════════════════════════════════════
+  - title: Media
+    path: media
+    icon: mdi:play-circle-outline
+    cards:
+
+      - type: horizontal-stack
+        cards:
+          # TV power
+          - type: custom:button-card
+            entity: input_boolean.tv_power
+            name: "TV Power"
+            icon: mdi:television
+            template: light_button
+
+          # Dishwasher
+          - type: custom:button-card
+            entity: input_boolean.dishwasher_running
+            name: "Dishwasher"
+            icon: mdi:dishwasher
+            template: light_button
+
+          # Washing machine + laundry timer
+          - type: custom:button-card
+            entity: input_boolean.washing_machine_running
+            name: "Washing Machine"
+            icon: mdi:washing-machine
+            tap_action:
+              action: call-service
+              service: script.start_laundry_timer
+            hold_action:
+              action: toggle
+            template: light_button
+
+      # Source & volume
+      - type: entities
+        title: "Playback"
+        card_mod:
+          style: |
+            ha-card {
+              background: rgba(24,24,27,0.88) !important;
+              border: 1px solid rgba(39,39,42,0.45) !important;
+              border-radius: var(--ha-card-border-radius) !important;
+              backdrop-filter: blur(8px);
+            }
+        entities:
+          - entity: input_select.media_source
+            name: "Source"
+          - entity: input_number.media_volume
+            name: "Volume"
+
+      # Laundry timer status
+      - type: entities
+        title: "Timers"
+        card_mod:
+          style: |
+            ha-card {
+              background: rgba(24,24,27,0.88) !important;
+              border: 1px solid rgba(39,39,42,0.45) !important;
+              border-radius: var(--ha-card-border-radius) !important;
+              backdrop-filter: blur(8px);
+            }
+        entities:
+          - entity: timer.laundry
+            name: "Laundry Timer"
+
+  # ══════════════════════════════════════════════════════════
+  #  VIEW 5 — SECURITY
+  # ══════════════════════════════════════════════════════════
+  - title: Security
+    path: security
+    icon: mdi:shield-home-outline
+    cards:
+
+      - type: horizontal-stack
+        cards:
+          - type: custom:button-card
+            entity: input_boolean.alarm_armed
+            name: "Alarm System"
+            icon: mdi:shield-home-outline
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.do_not_disturb
+            name: "Do Not Disturb"
+            icon: mdi:bell-off-outline
+            template: light_button
+
+          - type: custom:button-card
+            entity: input_boolean.guest_mode
+            name: "Guest Mode"
+            icon: mdi:account-multiple-outline
+            template: light_button
+
+      # Home mode
+      - type: entities
+        title: "Home Settings"
+        card_mod:
+          style: |
+            ha-card {
+              background: rgba(24,24,27,0.88) !important;
+              border: 1px solid rgba(39,39,42,0.45) !important;
+              border-radius: var(--ha-card-border-radius) !important;
+              backdrop-filter: blur(8px);
+            }
+        entities:
+          - entity: input_select.home_mode
+            name: "Home Mode"
+          - entity: input_select.scene_select
+            name: "Active Scene"
+
+      # Motion counter
+      - type: custom:button-card
+        entity: counter.motion_today
+        name: "Motion Events Today"
+        icon: mdi:motion-sensor
+        show_state: true
+        tap_action:
+          action: more-info
+        styles:
+          card:
+            - background: "rgba(24,24,27,0.88)"
+            - border: "1px solid rgba(39,39,42,0.45)"
+            - border-radius: "var(--ha-card-border-radius)"
+            - backdrop-filter: "blur(8px)"
+            - padding: "2vw"
+            - font-family: "var(--primary-font-family)"
+          icon:
+            - width: "3vw"
+            - color: "var(--secondary-text-color)"
+          name:
+            - font-size: "1.4vw"
+            - color: "var(--secondary-text-color)"
+          state:
+            - font-size: "4vw"
+            - font-weight: "200"
+            - color: "var(--primary-text-color)"
+
+      # Full status entities list
+      - type: entities
+        title: "All Entity Status"
+        card_mod:
+          style: |
+            ha-card {
+              background: rgba(24,24,27,0.88) !important;
+              border: 1px solid rgba(39,39,42,0.45) !important;
+              border-radius: var(--ha-card-border-radius) !important;
+              backdrop-filter: blur(8px);
+            }
+        entities:
+          - entity: input_boolean.alarm_armed
+            name: "Alarm"
+          - entity: input_boolean.do_not_disturb
+            name: "Do Not Disturb"
+          - entity: input_boolean.guest_mode
+            name: "Guest Mode"
+          - entity: counter.motion_today
+            name: "Motion Events Today"
+          - entity: input_boolean.outdoor_front_light
+            name: "Front Porch Light"
+          - entity: input_boolean.outdoor_back_light
+            name: "Back Yard Light"

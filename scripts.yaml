@@ -1,0 +1,84 @@
+# ============================================================
+#  scripts.yaml
+# ============================================================
+
+all_lights_off:
+  alias: "All Lights Off"
+  icon: mdi:lightbulb-off-outline
+  sequence:
+    - service: input_boolean.turn_off
+      target:
+        entity_id:
+          - input_boolean.living_room_light
+          - input_boolean.bedroom_light
+          - input_boolean.kitchen_light
+          - input_boolean.bathroom_light
+          - input_boolean.outdoor_front_light
+          - input_boolean.outdoor_back_light
+  mode: single
+
+all_lights_on:
+  alias: "All Lights On"
+  icon: mdi:lightbulb-on-outline
+  sequence:
+    - service: input_boolean.turn_on
+      target:
+        entity_id:
+          - input_boolean.living_room_light
+          - input_boolean.bedroom_light
+          - input_boolean.kitchen_light
+          - input_boolean.bathroom_light
+    - service: input_number.set_value
+      target:
+        entity_id:
+          - input_number.living_room_brightness
+          - input_number.bedroom_brightness
+      data:
+        value: 100
+  mode: single
+
+start_laundry_timer:
+  alias: "Start Laundry Timer"
+  icon: mdi:timer-outline
+  sequence:
+    - service: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.washing_machine_running
+    - service: timer.start
+      target:
+        entity_id: timer.laundry
+      data:
+        duration: "00:45:00"
+  mode: single
+
+goodnight:
+  alias: "Goodnight"
+  icon: mdi:weather-night
+  sequence:
+    - service: input_select.select_option
+      target:
+        entity_id: input_select.home_mode
+      data:
+        option: Sleep
+    - service: input_boolean.turn_off
+      target:
+        entity_id:
+          - input_boolean.living_room_light
+          - input_boolean.kitchen_light
+          - input_boolean.bathroom_light
+          - input_boolean.outdoor_back_light
+          - input_boolean.tv_power
+    - service: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.bedroom_light
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.bedroom_brightness
+      data:
+        value: 15
+    - delay:
+        minutes: 30
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.bedroom_light
+  mode: single
