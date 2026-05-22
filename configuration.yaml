@@ -42,6 +42,8 @@ lovelace:
       type: module
     - url: /hacsfiles/lovelace-mushroom/mushroom.js
       type: module
+    - url: /hacsfiles/week-planner-card/week-planner-card.js
+      type: module
   dashboards:
     shadcn-home:
       mode: yaml
@@ -229,6 +231,10 @@ timer:
     duration: "00:45:00"
     icon: mdi:washing-machine
     restore: true
+
+# ── Local Calendar (used by week-planner-card) ───────────────
+local_calendar:
+  - name: Home
 
 # ── Counter ──────────────────────────────────────────────────
 counter:

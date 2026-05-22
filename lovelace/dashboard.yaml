@@ -621,9 +621,9 @@ views:
                 - font-weight: "300"
                 - color: "var(--primary-text-color)"
 
-          # ── Section heading: Media ──
+          # ── Section heading: This Week ──
           - type: custom:button-card
-            name: "Media"
+            name: "This Week"
             template: ghost
             styles:
               card:
@@ -637,43 +637,30 @@ views:
                 - letter-spacing: "-0.02em"
                 - font-family: "var(--primary-font-family)"
 
-          # TV power
-          - type: custom:button-card
-            entity: input_boolean.tv_power
-            name: "TV"
-            icon: mdi:television
-            template: light_button
-
-          # Media source selector
-          - type: entities
-            show_header_toggle: false
+          # Week planner card
+          - type: custom:week-planner-card
             card_mod:
               style: |
                 ha-card {
-                  grid-column: span 2;
+                  grid-column: 1 / -1;
                   background: rgba(24,24,27,0.88) !important;
                   border: 1px solid rgba(39,39,42,0.45) !important;
                   border-radius: var(--ha-card-border-radius) !important;
-                  backdrop-filter: blur(8px);
+                  backdrop-filter: blur(8px) saturate(1.1);
+                  font-family: var(--primary-font-family);
                 }
-            entities:
-              - entity: input_select.media_source
-                name: "Source"
-
-          # Volume slider
-          - type: entities
-            show_header_toggle: false
-            card_mod:
-              style: |
-                ha-card {
-                  background: rgba(24,24,27,0.88) !important;
-                  border: 1px solid rgba(39,39,42,0.45) !important;
-                  border-radius: var(--ha-card-border-radius) !important;
-                  backdrop-filter: blur(8px);
-                }
-            entities:
-              - entity: input_number.media_volume
-                name: "Volume"
+            startingDay: today
+            days: 7
+            noEventsText: No events
+            calendars:
+              - entity: calendar.home
+            texts:
+              today: Today
+              tomorrow: Tomorrow
+            colors:
+              calendar.home:
+                color: "#3182b7"
+                background: "rgba(49,130,183,0.15)"
 
           # ── Scenes row ──
           - type: custom:button-card
